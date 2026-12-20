@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucent UI</title>
+<style>
+:root {
+  --accent:#a78bfa;
+  --glass:rgba(255,255,255,.09);
+  --border:rgba(255,255,255,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:#090914;color:white;
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+.bg{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(circle at 15% 25%,#49328b,transparent 35%),
+    radial-gradient(circle at 85% 75%,#174c75,transparent 35%),
+    #090914;
+}
+.orb{
+  position:fixed;width:250px;height:250px;
+  border-radius:50%;filter:blur(90px);
+  background:var(--accent);opacity:.2;
+  top:35%;left:40%;z-index:-1;
+}
+header{
+  max-width:1100px;margin:auto;padding:25px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:13px}
+nav a:hover{color:white}
+main{max-width:1000px;margin:65px auto;padding:20px}
+.hero{text-align:center;margin-bottom:55px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(42px,7vw,68px);letter-spacing:-3px;margin:15px 0}
+.hero p{color:#aaa;line-height:1.7}
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 12px 40px #0003;
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{padding:25px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card h2{font-size:17px;margin-bottom:10px}
+.card p{color:#aaa;font-size:13px;line-height:1.6}
+.demo{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{
+  border:1px solid var(--border);color:white;
+  background:var(--glass);padding:11px 17px;
+  border-radius:10px;cursor:pointer;transition:.2s;
+}
+.btn:hover{background:var(--accent);border-color:transparent}
+.btn.primary{background:var(--accent);border:0}
+.nav-demo{
+  padding:15px 20px;display:flex;
+  justify-content:space-between;align-items:center;margin-top:20px;
+}
+.pill{color:var(--accent);font-size:12px}
+.toggle{
+  width:43px;height:24px;background:#555;
+  border-radius:30px;position:relative;cursor:pointer;
+  transition:.2s;
+}
+.toggle:after{
+  content:"";position:absolute;width:18px;height:18px;
+  background:white;border-radius:50%;top:3px;left:3px;
+  transition:.2s;
+}
+.toggle.active{background:var(--accent)}
+.toggle.active:after{left:22px}
+input[type=color]{
+  width:45px;height:35px;border:0;background:none;cursor:pointer;
+}
+footer{text-align:center;color:#777;font-size:12px;padding:40px 15px}
+@media(max-width:600px){
+  header{padding:20px}
+  nav{gap:12px}
+  nav a{font-size:11px}
+  main{margin:35px auto}
+  .grid{grid-template-columns:1fr}
+  h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="orb"></div>
+
+<header>
+  <div class="logo">lucent<span>.</span></div>
+  <nav>
+    <a href="#components">Components</a>
+    <a href="#customise">Customise</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">INTRODUCING LUCENT UI</div>
+    <h1>Glass, reimagined.</h1>
+    <p>A modern glassmorphism component library.<br>
+    Beautiful interfaces, made simple.</p>
+    <div class="demo" style="justify-content:center">
+      <a href="#components"><button class="btn primary">Explore components ↗</button></a>
+      <button class="btn" onclick="copyCSS()">Copy CSS</button>
+    </div>
+  </section>
+
+  <section id="components">
+    <div class="grid">
+      <div class="glass card">
+        <h2>01. Glass Cards</h2>
+        <p>Beautiful translucent cards with depth and blur.</p>
+        <div class="demo">
+          <div class="glass" style="padding:15px;border-radius:12px">
+            <span class="pill">✦ LUCENT</span>
+            <p style="color:white;margin-top:8px">Hello, world.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass card">
+        <h2>02. Buttons</h2>
+        <p>Interactive buttons with smooth hover effects.</p>
+        <div class="demo">
+          <button class="btn primary">Primary</button>
+          <button class="btn">Secondary</button>
+        </div>
+      </div>
+
+      <div class="glass card">
+        <h2>03. Navigation</h2>
+        <p>Minimal navigation with a glass background.</p>
+        <div class="glass nav-demo">
+          <strong>lucent.</strong>
+          <span class="pill">HOME · DOCS</span>
+        </div>
+      </div>
+
+      <div class="glass card">
+        <h2>04. Toggle Switch</h2>
+        <p>A simple interactive switch component.</p>
+        <div class="demo">
+          <div class="toggle" onclick="this.classList.toggle('active')"></div>
+          <span style="font-size:13px;color:#aaa">Click to toggle</span>
+        </div>
+      </div>
+
+      <div class="glass card" id="customise">
+        <h2>05. Accent Colour</h2>
+        <p>Customise the entire interface with your own accent.</p>
+        <div class="demo">
+          <input type="color" value="#a78bfa" id="color">
+          <span class="pill">Choose a colour</span>
+        </div>
+      </div>
+
+      <div class="glass card" id="about">
+        <h2>06. About Lucent</h2>
+        <p>Designed for developers who love clean, modern and beautiful interfaces.</p>
+        <div class="demo">
+          <span class="pill">HTML · CSS · JAVASCRIPT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">lucent<span>.</span></div>
+  <p style="margin-top:10px">Designed with clarity. Built with glass.</p>
+  <p style="margin-top:8px">© 2026 Lucent UI</p>
+</footer>
+
+<script>
+document.getElementById('color').addEventListener('input',e=>{
+  document.documentElement.style.setProperty('--accent',e.target.value);
+});
+
+function copyCSS(){
+  const css=`.lucent-glass {
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px #0003;
+}`;
+  navigator.clipboard.writeText(css)
+    .then(()=>alert('Lucent CSS copied!'))
+    .catch(()=>alert('Clipboard access unavailable.'));
+}
+</script>
+</body>
+</html>
